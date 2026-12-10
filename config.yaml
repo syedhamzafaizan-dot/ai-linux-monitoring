@@ -1,0 +1,16 @@
+prometheus_url: "http://localhost:9090"
+hosts: ["monitor-server", "lab-node-1", "lab-node-2"]
+
+step_seconds: 60
+boot_skip_minutes: 10        # ignore the first N minutes after each boot
+min_hours: 20                # warn if a host has less training data than this
+contamination: 0.01          # expected share of anomalies in the baseline
+
+lookback_minutes: 30         # how much recent data detect.py scores
+window_points: 5             # look at the last 5 one-minute points...
+min_anomalous_points: 3      # ...and flag the host if 3 or more are anomalous
+
+alerts_enabled: true        # keep false until the model is trained on real baseline data
+cooldown_minutes: 30         # minimum gap between repeat alerts for the same host
+
+textfile_path: "/var/lib/node_exporter/textfile/anomaly.prom"
